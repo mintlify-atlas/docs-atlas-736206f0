@@ -1,0 +1,61 @@
+---
+title: "shademts"
+description: "SHADE-MTS — SHADE hybridized with MTS-LS1 coordinate-wise local search"
+---
+
+`shademts` combines SHADE with MTS-LS1 (Multiple Trajectory Search Local Search 1), a coordinate-wise local search that perturbs individual dimensions. MTS-LS1 is applied to the best individual every `ls_freq` generations.
+
+## Usage
+
+```r
+shademts(
+  NP = 40,
+  G = 100,
+  data,
+  class.name,
+  c = 0.1,
+  structure = c("nb", "tancl", "tan", "hc"),
+  pB = 0.05,
+  edgelist = NULL,
+  ls_freq = 3,
+  ls_max_dims = 200,
+  verbose = 25,
+  ...
+)
+```
+
+## Parameters
+
+<ParamField path="NP" type="integer" default="40">Population size.</ParamField>
+<ParamField path="G" type="integer" default="100">Maximum generations.</ParamField>
+<ParamField path="data" type="data.frame" required>Training data frame.</ParamField>
+<ParamField path="class.name" type="character" required>Class variable column name.</ParamField>
+<ParamField path="c" type="numeric" default="0.1">SHADE adaptation rate. Range [0, 0.2].</ParamField>
+<ParamField path="structure" type="character" default="nb">BN structure: `"nb"`, `"tan"`, `"tancl"`, `"hc"`.</ParamField>
+<ParamField path="pB" type="numeric" default="0.05">Fraction of best individuals for mutation.</ParamField>
+<ParamField path="edgelist" type="matrix">Optional custom BN topology (edges × 2 matrix).</ParamField>
+<ParamField path="ls_freq" type="integer" default="3">Apply MTS-LS1 every this many generations.</ParamField>
+<ParamField path="ls_max_dims" type="integer" default="200">Maximum number of dimensions to perturb per local search call.</ParamField>
+<ParamField path="verbose" type="integer" default="25">Print progress every this many generations.</ParamField>
+<ParamField path="..." type="">Extra arguments for `bnclassify::tan_cl` or `bnclassify::tan_hc`.</ParamField>
+
+## Return value
+
+Object of class `DE`: `Best`, `BestCLL`, `pobFinal`, `CLLPobFinal`, `N.evals`, `convergence`, `evaluations`.
+
+## Example
+
+```r
+library(dplbnDE)
+data(car)
+
+result <- shademts(
+  NP = 20, G = 25,
+  data = car,
+  class.name = names(car)[7],
+  structure = "tan",
+  ls_freq = 3,
+  verbose = 5
+)
+print(result)
+```

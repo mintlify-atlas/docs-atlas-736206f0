@@ -1,0 +1,53 @@
+---
+title: "accuracy"
+description: "Compute predictive accuracy between predicted and true class labels"
+---
+
+`accuracy` computes the fraction of correctly classified observations.
+
+## Usage
+
+```r
+accuracy(x, y)
+```
+
+## Parameters
+
+<ParamField path="x" type="character or factor" required>
+  Vector of predicted class labels.
+</ParamField>
+<ParamField path="y" type="character or factor" required>
+  Vector of true class labels. Must be the same length as `x`.
+</ParamField>
+
+## Return value
+
+A numeric scalar in [0, 1]: the proportion of predictions that match the true labels.
+
+## Errors
+
+- Throws an error if `x` and `y` have different lengths
+- Throws an error if either argument is not a character or factor vector
+
+## Examples
+
+```r
+library(dplbnDE)
+data(car)
+
+result <- lshade(
+  NP = 15, G = 15,
+  data = car,
+  class.name = names(car)[7],
+  structure = "tan",
+  verbose = 0
+)
+
+predictions <- predict(result$Best, car)
+acc <- accuracy(predictions, car$class)
+cat("Accuracy:", round(acc * 100, 2), "%\n")
+```
+
+<Note>
+  `accuracy()` evaluates on the training data when you pass the same `data` used for learning. For a more realistic estimate, split your data into train and test sets before running the algorithm.
+</Note>

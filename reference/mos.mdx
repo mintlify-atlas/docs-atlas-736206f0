@@ -1,0 +1,58 @@
+---
+title: "mos"
+description: "MOS — Multiple Offspring Sampling, dynamically balancing SHADE and Solis-Wets"
+---
+
+`mos` implements Multiple Offspring Sampling: a framework that dynamically combines SHADE (global exploration) and Solis-Wets local search (intensification). The participation of each technique is adjusted each split based on their recent improvement quality.
+
+## Usage
+
+```r
+mos(
+  NP = 40,
+  G = 100,
+  data,
+  class.name,
+  structure = c("nb", "tancl", "tan", "hc"),
+  pB = 0.05,
+  edgelist = NULL,
+  n_splits = 10,
+  min_participation = 0.1,
+  verbose = 25,
+  ...
+)
+```
+
+## Parameters
+
+<ParamField path="NP" type="integer" default="40">Population size.</ParamField>
+<ParamField path="G" type="integer" default="100">Maximum generations.</ParamField>
+<ParamField path="data" type="data.frame" required>Training data frame.</ParamField>
+<ParamField path="class.name" type="character" required>Class variable column name.</ParamField>
+<ParamField path="structure" type="character" default="nb">BN structure: `"nb"`, `"tan"`, `"tancl"`, `"hc"`.</ParamField>
+<ParamField path="pB" type="numeric" default="0.05">Fraction of best individuals for SHADE mutation.</ParamField>
+<ParamField path="edgelist" type="matrix">Optional custom BN topology (edges × 2 matrix).</ParamField>
+<ParamField path="n_splits" type="integer" default="10">Number of budget partitions. G is divided into n_splits blocks.</ParamField>
+<ParamField path="min_participation" type="numeric" default="0.1">Minimum participation fraction for either technique (prevents one from being eliminated).</ParamField>
+<ParamField path="verbose" type="integer" default="25">Print progress each split.</ParamField>
+<ParamField path="..." type="">Extra arguments for `bnclassify::tan_cl` or `bnclassify::tan_hc`.</ParamField>
+
+## Return value
+
+Object of class `DE`: `Best`, `BestCLL`, `pobFinal`, `CLLPobFinal`, `N.evals`, `convergence`, `evaluations`.
+
+## Example
+
+```r
+library(dplbnDE)
+data(car)
+
+result <- mos(
+  NP = 20, G = 25,
+  data = car,
+  class.name = names(car)[7],
+  n_splits = 5,
+  verbose = 5
+)
+print(result)
+```

@@ -1,0 +1,65 @@
+---
+title: "shadeils"
+description: "SHADE-ILS — SHADE with Iterative Local Search using Solis-Wets"
+---
+
+`shadeils` combines SHADE (adaptive DE) with an iterative Solis-Wets local search. After every `ls_freq` DE generations, a local search is applied to the best individual. A partial restart is triggered when stagnation is detected.
+
+## Usage
+
+```r
+shadeils(
+  NP = 40,
+  G = 100,
+  data,
+  class.name,
+  c = 0.1,
+  structure = c("nb", "tancl", "tan", "hc"),
+  pB = 0.05,
+  edgelist = NULL,
+  ls_budget_ratio = 0.3,
+  ls_freq = 5,
+  threshold_improvement = 0.01,
+  max_iters_no_improve = 3,
+  verbose = 25,
+  ...
+)
+```
+
+## Parameters
+
+<ParamField path="NP" type="integer" default="40">Population size.</ParamField>
+<ParamField path="G" type="integer" default="100">Maximum generations.</ParamField>
+<ParamField path="data" type="data.frame" required>Training data frame.</ParamField>
+<ParamField path="class.name" type="character" required>Class variable column name.</ParamField>
+<ParamField path="c" type="numeric" default="0.1">SHADE memory adaptation rate. Range [0, 0.2].</ParamField>
+<ParamField path="structure" type="character" default="nb">BN structure: `"nb"`, `"tan"`, `"tancl"`, `"hc"`.</ParamField>
+<ParamField path="pB" type="numeric" default="0.05">Fraction of best individuals for mutation.</ParamField>
+<ParamField path="edgelist" type="matrix">Optional custom BN topology (edges × 2 matrix).</ParamField>
+<ParamField path="ls_budget_ratio" type="numeric" default="0.3">Fraction of NP used as local search evaluation budget per call.</ParamField>
+<ParamField path="ls_freq" type="integer" default="5">Apply local search every this many generations.</ParamField>
+<ParamField path="threshold_improvement" type="numeric" default="0.01">Minimum relative improvement before incrementing the stagnation counter.</ParamField>
+<ParamField path="max_iters_no_improve" type="integer" default="3">Consecutive stagnation cycles before a partial population restart.</ParamField>
+<ParamField path="verbose" type="integer" default="25">Print progress every this many generations.</ParamField>
+<ParamField path="..." type="">Extra arguments for `bnclassify::tan_cl` or `bnclassify::tan_hc`.</ParamField>
+
+## Return value
+
+Object of class `DE`: `Best`, `BestCLL`, `pobFinal`, `CLLPobFinal`, `N.evals`, `convergence`, `evaluations`.
+
+## Example
+
+```r
+library(dplbnDE)
+data(car)
+
+result <- shadeils(
+  NP = 20, G = 25,
+  data = car,
+  class.name = names(car)[7],
+  structure = "tan",
+  ls_freq = 5,
+  verbose = 5
+)
+print(result)
+```

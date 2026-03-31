@@ -1,0 +1,63 @@
+---
+title: "Bayesian Network Structures"
+description: "BN structure options in dplbnDE: Naive Bayes, TAN, Hill-Climbing, and custom topologies"
+---
+
+dplbnDE separates structure learning (finding the DAG) from parameter learning (optimizing the CPTs). Structure learning is handled by `bnclassify`; dplbnDE then uses DE to discriminatively optimize the parameters.
+
+## Supported structures
+
+<CardGroup cols={2}>
+  <Card title="Naive Bayes (nb)" icon="circle-nodes">
+    Class is the sole parent of every feature. Features are conditionally independent given the class. Simple and fast.
+  </Card>
+  <Card title="TAN — tan / tancl" icon="diagram-project">
+    Tree Augmented Naive Bayes via the Chow-Liu algorithm. Each feature has the class plus at most one other feature as parent.
+  </Card>
+  <Card title="Hill-Climbing (hc)" icon="mountain">
+    Greedy search via `bnclassify::tan_hc`. Accepts a `k` parameter for cross-validation scoring folds.
+  </Card>
+  <Card title="Custom edgelist" icon="pen-ruler">
+    Supply any valid DAG as a matrix of (from, to) edges for domain-expert topologies.
+  </Card>
+</CardGroup>
+
+## Choosing a structure
+
+```r
+# Naive Bayes
+result <- lshade(NP=30, G=50, data=car, class.name="class", structure="nb")
+
+# Tree Augmented Naive Bayes (Chow-Liu)
+result <- lshade(NP=30, G=50, data=car, class.name="class", structure="tan")
+
+# Hill-Climbing with k=3 folds
+result <- jade(NP=30, G=50, data=car, class.name="class", structure="hc", k=3)
+```
+
+## The DE result object
+
+Every algorithm returns an S3 object of class `DE`:
+
+| Field | Type | Description |
+|-------|------|-------------|
+| `$Best` | `bnc_bn` | Best network found — highest CLL |
+| `$BestCLL` | numeric | CLL of the best network |
+| `$pobFinal` | list | All networks in the final population |
+| `$CLLPobFinal` | numeric vector | CLL of each final population member |
+| `$N.evals` | integer | Total fitness evaluations |
+| `$convergence` | numeric vector | Best CLL at each generation |
+| `$evaluations` | integer vector | Cumulative evaluations per generation |
+
+## Using results for prediction
+
+`$Best` is a `bnc_bn` object compatible with all `bnclassify` functions:
+
+```r
+predictions <- predict(result$Best, newdata)
+accuracy(predictions, newdata$class)
+```
+
+<Note>
+  The class variable must appear in your edge list when using a custom structure, and all node names must match column names in your data frame.
+</Note>

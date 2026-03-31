@@ -1,0 +1,104 @@
+{
+  "projectType": "ai-ml",
+  "projectName": "dplbnDE",
+  "projectDescription": "An R package that uses Differential Evolution algorithms to discriminatively train Bayesian Network parameters by optimizing Conditional Log-Likelihood for classification.",
+  "theme": "palm",
+  "primaryColor": "#1d65b9",
+  "lightColor": "#5b7da9",
+  "darkColor": "#b2b2b5",
+  "navigation": {
+    "tabs": [
+      {
+        "tab": "Documentation",
+        "groups": [
+          {
+            "group": "Get Started",
+            "pages": [
+              "introduction",
+              "installation",
+              "quickstart"
+            ]
+          },
+          {
+            "group": "Concepts",
+            "pages": [
+              "concepts/discriminative-learning",
+              "concepts/differential-evolution",
+              "concepts/bayesian-networks"
+            ]
+          },
+          {
+            "group": "Guides",
+            "pages": [
+              "guides/structure-learning",
+              "guides/custom-structure",
+              "guides/evaluating-results"
+            ]
+          }
+        ]
+      },
+      {
+        "tab": "Function Reference",
+        "groups": [
+          {
+            "group": "Classic DE Variants",
+            "pages": [
+              "reference/debest",
+              "reference/derand"
+            ]
+          },
+          {
+            "group": "Adaptive DE Variants",
+            "pages": [
+              "reference/jade",
+              "reference/lshade",
+              "reference/jso",
+              "reference/nlshadersp"
+            ]
+          },
+          {
+            "group": "Hybrid Algorithms",
+            "pages": [
+              "reference/shadeils",
+              "reference/shademts",
+              "reference/maswchains",
+              "reference/mos"
+            ]
+          },
+          {
+            "group": "Utilities",
+            "pages": [
+              "reference/accuracy",
+              "reference/de-class"
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  "keyFeatures": [
+    "Discriminative parameter learning optimizes Conditional Log-Likelihood instead of log-likelihood",
+    "10 Differential Evolution variants including classic, adaptive, and hybrid algorithms",
+    "Supports Naive Bayes, Tree Augmented Naive Bayes (TAN), and Hill-Climbing BN structures",
+    "Custom BN structure via user-supplied edge list matrix",
+    "Adaptive parameter control for mutation factor F and crossover rate CR",
+    "Linear and non-linear population size reduction strategies",
+    "Hybrid memetic variants combining DE with Solis-Wets local search",
+    "Compatible with bnclassify package for downstream analysis and prediction"
+  ],
+  "publicApiSurface": [
+    "DEbest(NP, G, data, class.name, F, CR, mutation.pairs, crossover, structure, edgelist, verbose)",
+    "DErand(NP, G, data, class.name, F, CR, mutation.pairs, crossover, structure, edgelist, verbose)",
+    "jade(NP, G, data, class.name, c, structure, pB, edgelist, archive, verbose)",
+    "lshade(NP, G, data, class.name, c, structure, pB, edgelist, verbose)",
+    "jso(NP, G, data, class.name, structure, edgelist, verbose)",
+    "nlshadersp(NP, G, data, class.name, c, structure, pB, edgelist, verbose)",
+    "shadeils(NP, G, data, class.name, c, structure, pB, edgelist, ls_budget_ratio, ls_freq, verbose)",
+    "shademts(NP, G, data, class.name, c, structure, pB, edgelist, ls_freq, ls_max_dims, verbose)",
+    "maswchains(NP, G, data, class.name, F, CR, structure, edgelist, ls_evals_ratio, verbose)",
+    "mos(NP, G, data, class.name, structure, pB, edgelist, n_splits, min_participation, verbose)",
+    "accuracy(x, y)",
+    "print.DE(x)",
+    "plot.DE(x)"
+  ]
+}

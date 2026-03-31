@@ -1,0 +1,52 @@
+---
+title: "Installation"
+description: "Install dplbnDE in R"
+---
+
+## Requirements
+
+- R >= 3.2.0
+- [bnclassify](https://cran.r-project.org/package=bnclassify) >= 0.4.5
+- matrixStats
+
+## Install from CRAN
+
+<Steps>
+  <Step title="Install dplbnDE">
+    ```r
+    install.packages("dplbnDE")
+    ```
+  </Step>
+  <Step title="Load the package">
+    ```r
+    library(dplbnDE)
+    ```
+  </Step>
+  <Step title="Verify with the built-in dataset">
+    ```r
+    data(car)
+    head(car)
+    ```
+  </Step>
+</Steps>
+
+## Install from GitHub
+
+To install the development version:
+
+<Steps>
+  <Step title="Install devtools if needed">
+    ```r
+    install.packages("devtools")
+    ```
+  </Step>
+  <Step title="Install from GitHub">
+    ```r
+    devtools::install_github("alexplatasl/dplbnDE")
+    ```
+  </Step>
+</Steps>
+
+<Note>
+  bnclassify is installed automatically as a dependency. If you encounter issues, install it manually: `install.packages("bnclassify")`
+</Note>

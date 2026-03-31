@@ -1,122 +1,92 @@
 {
   "$schema": "https://mintlify.com/docs.json",
-  "theme": "mint",
-  "name": "Mint Starter Kit",
+  "name": "dplbnDE",
+  "theme": "palm",
   "colors": {
-    "primary": "#16A34A",
-    "light": "#07C983",
-    "dark": "#15803D"
+    "primary": "#1d65b9",
+    "light": "#5b7da9",
+    "dark": "#b2b2b5"
   },
-  "favicon": "/favicon.svg",
+  "favicon": "https://media.brand.dev/15f9a98c-7dbb-4f2c-83e6-703eb9e8cd17.png",
+  "navbar": {
+    "primary": {
+      "type": "github",
+      "href": "https://github.com/alexplatasl/dplbnde"
+    }
+  },
+  "footer": {
+    "socials": {
+      "github": "https://github.com/alexplatasl/dplbnde"
+    }
+  },
   "navigation": {
     "tabs": [
       {
-        "tab": "Guides",
+        "tab": "Documentation",
         "groups": [
           {
-            "group": "Getting started",
+            "group": "Get Started",
             "pages": [
-              "index",
-              "quickstart",
-              "development"
+              "introduction",
+              "installation",
+              "quickstart"
             ]
           },
           {
-            "group": "Customization",
+            "group": "Concepts",
             "pages": [
-              "essentials/settings",
-              "essentials/navigation"
+              "concepts/discriminative-learning",
+              "concepts/differential-evolution",
+              "concepts/bayesian-networks"
             ]
           },
           {
-            "group": "Writing content",
+            "group": "Guides",
             "pages": [
-              "essentials/markdown",
-              "essentials/code",
-              "essentials/images",
-              "essentials/reusable-snippets"
-            ]
-          },
-          {
-            "group": "AI tools",
-            "pages": [
-              "ai-tools/cursor",
-              "ai-tools/claude-code",
-              "ai-tools/windsurf"
+              "guides/structure-learning",
+              "guides/custom-structure",
+              "guides/evaluating-results"
             ]
           }
         ]
       },
       {
-        "tab": "API reference",
+        "tab": "Function Reference",
         "groups": [
           {
-            "group": "API documentation",
+            "group": "Classic DE Variants",
             "pages": [
-              "api-reference/introduction"
+              "reference/debest",
+              "reference/derand"
             ]
           },
           {
-            "group": "Endpoint examples",
+            "group": "Adaptive DE Variants",
             "pages": [
-              "api-reference/endpoint/get",
-              "api-reference/endpoint/create",
-              "api-reference/endpoint/delete",
-              "api-reference/endpoint/webhook"
+              "reference/jade",
+              "reference/lshade",
+              "reference/jso",
+              "reference/nlshadersp"
+            ]
+          },
+          {
+            "group": "Hybrid Algorithms",
+            "pages": [
+              "reference/shadeils",
+              "reference/shademts",
+              "reference/maswchains",
+              "reference/mos"
+            ]
+          },
+          {
+            "group": "Utilities",
+            "pages": [
+              "reference/accuracy",
+              "reference/de-class"
             ]
           }
         ]
       }
-    ],
-    "global": {
-      "anchors": [
-        {
-          "anchor": "Documentation",
-          "href": "https://mintlify.com/docs",
-          "icon": "book-open-cover"
-        },
-        {
-          "anchor": "Blog",
-          "href": "https://mintlify.com/blog",
-          "icon": "newspaper"
-        }
-      ]
-    }
-  },
-  "logo": {
-    "light": "/logo/light.svg",
-    "dark": "/logo/dark.svg"
-  },
-  "navbar": {
-    "links": [
-      {
-        "label": "Support",
-        "href": "mailto:hi@mintlify.com"
-      }
-    ],
-    "primary": {
-      "type": "button",
-      "label": "Dashboard",
-      "href": "https://dashboard.mintlify.com"
-    }
-  },
-  "contextual": {
-    "options": [
-     "copy",
-     "view",
-     "chatgpt",
-     "claude",
-     "perplexity",
-     "mcp",
-     "cursor",
-     "vscode"
-   ]
-  },
-  "footer": {
-    "socials": {
-      "x": "https://x.com/mintlify",
-      "github": "https://github.com/mintlify",
-      "linkedin": "https://linkedin.com/company/mintlify"
-    }
+    ]
   }
 }
